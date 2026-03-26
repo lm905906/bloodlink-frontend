@@ -1,0 +1,123 @@
+.reg-header {
+  margin-bottom: 2.5rem;
+  animation: fadeSlideIn 0.4s ease both;
+}
+
+.reg-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.3rem 0 0.8rem;
+  letter-spacing: -0.02em;
+}
+
+.reg-sub { font-size: 0.92rem; line-height: 1.6; max-width: 480px; }
+
+/* Form */
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  animation: fadeSlideIn 0.5s 0.1s ease both;
+}
+
+.form-section {
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-legend {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blood);
+  margin-bottom: 1rem;
+  display: block;
+  width: 100%;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-error {
+  background: rgba(192, 21, 42, 0.1);
+  border: 1px solid var(--border-hot);
+  border-radius: var(--radius);
+  color: #f87171;
+  font-size: 0.82rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.reg-submit {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Success */
+.reg-success {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  animation: fadeSlideIn 0.4s ease both;
+}
+
+.reg-success__icon {
+  font-size: 2.5rem;
+  color: var(--blood);
+  margin-bottom: 1.2rem;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.reg-success__title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0.3rem 0 0.8rem;
+}
+
+.reg-success__sub {
+  font-size: 0.9rem;
+  max-width: 380px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
+}
+
+.reg-success__id {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  text-align: left;
+}
+
+.reg-success__id code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--blood);
+  margin-top: 4px;
+}
+
+@media (max-width: 520px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+}

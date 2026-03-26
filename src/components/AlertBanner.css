@@ -1,0 +1,128 @@
+.alert-stack {
+  position: fixed;
+  top: 66px;
+  right: 1.25rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 360px;
+  max-width: calc(100vw - 2rem);
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1rem;
+  animation: fadeSlideIn 0.28s ease forwards;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  overflow: hidden;
+  position: relative;
+}
+
+.alert-item--urgent {
+  border-color: var(--border-hot);
+  background: linear-gradient(
+    135deg,
+    rgba(192, 21, 42, 0.12) 0%,
+    var(--surface-1) 60%
+  );
+}
+
+.alert-item--update {
+  border-color: rgba(34, 197, 94, 0.3);
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.08) 0%,
+    var(--surface-1) 60%
+  );
+}
+
+/* Animated left accent bar */
+.alert-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+
+.alert-item--urgent::before { background: var(--blood); }
+.alert-item--update::before { background: var(--success); }
+
+/* Left slot */
+.alert-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.alert-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blood);
+  display: block;
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+.alert-blood-group {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--blood);
+  margin-left: 0.5rem;
+  font-family: var(--font-mono);
+}
+
+.alert-icon {
+  font-size: 1.1rem;
+  color: var(--success);
+}
+
+/* Body */
+.alert-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.alert-message {
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Close */
+.alert-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0.2rem;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.alert-close:hover { color: var(--text); }
+
+@media (max-width: 420px) {
+  .alert-stack { right: 0.75rem; width: calc(100vw - 1.5rem); }
+}
